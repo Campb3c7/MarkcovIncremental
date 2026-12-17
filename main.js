@@ -24,14 +24,14 @@ let score = 0, from = 0, to = chain.step(0), t = 0, last = 0;
   c.width = innerWidth; c.height = innerHeight;
   if ((t += (now - last) / 700) >= 1) { score += chain.states[to].value; from = to; to = chain.step(from); t = 0; }
   last = now;
-  x.font = '16px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 2;
+  x.font = '16px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 3.5;
   chain.states.forEach((s, i) => Object.entries(s.edges).forEach(([j, p]) => {
     x.strokeStyle = x.fillStyle = '#777'; x.beginPath();
     for (let u = 0; u <= 1.001; u += 0.02) x.lineTo(...path(i, +j, u));
     x.stroke();
     const [px, py] = path(i, +j, 0.5), [qx, qy] = path(i, +j, 0.51), a = Math.atan2(qy - py, qx - px);
-    x.save(); x.translate(px, py); x.rotate(a); x.beginPath(); x.moveTo(7, 0); x.lineTo(-5, -5); x.lineTo(-5, 5); x.fill(); x.restore();
-    x.fillStyle = '#aaa'; x.fillText(p, px + Math.sin(a) * 16, py - Math.cos(a) * 16);
+    x.save(); x.translate(px, py); x.rotate(a); x.beginPath(); x.moveTo(10, 0); x.lineTo(-7, -8); x.lineTo(-7, 8); x.fill(); x.restore();
+    x.fillStyle = '#aaa'; x.fillText(p, px + Math.sin(a) * 19, py - Math.cos(a) * 19);
   }));
   chain.states.forEach((s, i) => {
     x.beginPath(); x.arc(...pos(i), R, 0, 7); x.fillStyle = '#3a3a3a'; x.fill();
